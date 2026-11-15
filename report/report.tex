@@ -18,13 +18,13 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
 \titlespacing*{\section}{0pt}{8pt plus 2pt}{3pt}
 \titlespacing*{\subsection}{0pt}{6pt plus 2pt}{2pt}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{2pt}
 \setlength{\parindent}{0pt}
 \setlength{\abovedisplayskip}{4pt}
 \setlength{\belowdisplayskip}{4pt}
-\setlength{\textfloatsep}{8pt plus 2pt}
+\setlength{\textfloatsep}{6pt plus 2pt}
 \setlength{\intextsep}{6pt plus 2pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=0pt,topsep=1pt,parsep=0pt}
 
 \newcommand{\FHz}{F_{H0}}
 \newcommand{\tentothe}[2]{$#1\times10^{#2}$}
@@ -56,22 +56,26 @@
 \pagenumbering{arabic}
 
 \section{Introduction}
-A single-point mooring holds a tanker at the bow by one hawser running to a buoy and leaves it free to weathervane. The
-ship does not always settle behind the buoy. Under some conditions it swings from side to side and keeps swinging even
-in a perfectly steady current. This motion is called fishtailing, and it matters because the hawser tension rises and
-falls with every swing.
+Large tankers are often moored at sea to a single buoy, tied at the bow by one hawser and free to swing round so that
+they line up with the current. The ship does not always settle in line, though. Under some conditions it swings slowly
+from side to side, and the swing does not die out even in a perfectly steady current. This is known as fishtailing, and
+it matters because the hawser load rises and falls with every swing.
 
-If the bow moves off the current, the Munk moment tries to turn the hull further broadside, while the hawser tension and
-the side force on the hull pull it back. Depending on where the hawser is tied, how long it is and how large the
-friction drag is, the ship trails straight, rests at a steady angle or fishtails. Simos \cite{simos} built a
-hydrodynamic model for this problem and tested it on a 1:90 tanker model, and fishtailing has also been seen in flume
-tests \cite{aghamohammadi}. Because the current is steady, the swing is a self-excited limit cycle, so the problem is a
-natural fit for the bifurcation theory of our course text \cite{strogatz}. We rebuilt Simos's model and studied six
-cases: the attachment point, friction, hawser length, a side wind, a hold-back tug and a stern thruster.
+The behaviour comes from two competing effects. When the bow turns slightly away from the current, the flow around the
+hull produces a moment, the Munk moment, that turns it further, while the hawser tension and the sideways force on the
+hull try to bring it back. Depending on where the hawser is tied, how long it is and how much friction the hull has, the
+ship trails straight, rests at an angle to one side, or fishtails.
+Simos \cite{simos} developed a hydrodynamic model for this problem and checked it against tests on a 1:90 tanker model,
+and fishtailing has also been observed in flume experiments \cite{aghamohammadi}.
+
+Since the current does not change with time, nothing is forcing the swing. It is a self-excited limit cycle, which makes
+fishtailing a natural problem for bifurcation theory \cite{strogatz}. In this project we rebuilt
+Simos's model and looked at six cases: changing the attachment point, the friction and the hawser length, adding a side
+wind, and two ways of controlling the swing, a hold-back tug and a stern thruster.
 
 \section{Methodology}
-\textbf{Ship.} We use the Vidal de Negreiros, a 320~m VLCC, in the fully loaded condition. Its particulars, taken from
-Simos \cite{simos}, are listed in Table~\ref{tab:ship}.
+\textbf{Ship.} We used the Vidal de Negreiros, a 320~m VLCC, in the fully loaded condition. Its main particulars, taken
+from Simos \cite{simos}, are given in Table~\ref{tab:ship}.
 
 \begin{table}[H]
 \centering\footnotesize
@@ -84,29 +88,31 @@ Beam $B$ (m) & 54.5 & Yaw inertia $I_z$ (kg\,m$^2$) & \tentothe{2.06}{12}\\
 Draft $T$ (m) & 21.47 & Added mass, surge $M_{11}$ (kg) & \tentothe{1.848}{7}\\
 Block coefficient $C_B$ & 0.83 & Added mass, sway $M_{22}$ (kg) & \tentothe{2.725}{8}\\
 CG forward of midship $x_{CG}$ (m) & 9.81 & Added yaw inertia $M_{66}$ (kg\,m$^2$) & \tentothe{1.579}{12}\\
-Cross-flow drag coefficient $C_Y$ & 0.84 & Sway--yaw coupling $M_{26}$ (kg\,m) & \tentothe{2.209}{9}\\
+Sideways drag coefficient $C_Y$ & 0.84 & Sway--yaw coupling $M_{26}$ (kg\,m) & \tentothe{2.209}{9}\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Model.} The hawser is a rigid link of length $L_H$, tied a distance $x_A$ forward of midship
-(Fig.~\ref{fig:schematic}). With the buoy at the origin and the $X$ axis pointing upstream, the attachment point and
-midship are at
+\textbf{Model.} We treat the hawser as a rigid link of length $L_H$, tied to the ship a distance $x_A$ forward of
+midship (Fig.~\ref{fig:schematic}). Taking the buoy as the origin, with the $X$ axis pointing upstream, the attachment
+point and midship are at
 \begin{equation}
-\mathbf A=L_H(-\cos\gamma,\ \sin\gamma),\qquad \mathbf O=\mathbf A-x_A(\cos\psi,\ \sin\psi),
+\mathbf A=L_H(-\cos\gamma,\ \sin\gamma),\qquad \mathbf O=\mathbf A-x_A(\cos\psi,\ \sin\psi).
 \end{equation}
-so the hawser angle $\gamma$ and the heading $\psi$ fix the position of the ship, and the state is
-$(\gamma,\psi,\dot\gamma,\dot\psi)$. Differentiating $\mathbf O$ and adding the current $U$ gives the velocities
-relative to the water,
+Two angles, the hawser angle $\gamma$ and the heading $\psi$, are therefore enough to fix the position of the ship, and
+the state of the system is $(\gamma,\psi,\dot\gamma,\dot\psi)$. Differentiating $\mathbf O$ and adding the current
+speed $U$ gives the velocity of the ship relative to the water,
 \begin{equation}
 u = U\cos\psi + L_H\dot\gamma\sin(\gamma+\psi),\qquad
 v = -U\sin\psi + L_H\dot\gamma\cos(\gamma+\psi) - x_A\dot\psi,\qquad
 r=\dot\psi.
 \end{equation}
-The hawser pulls the attachment point towards the buoy with force $F_H$, which gives
-$F_X=F_H\cos(\gamma+\psi)$, $F_Y=-F_H\sin(\gamma+\psi)$ and a yaw moment $-x_AF_H\sin(\gamma+\psi)$. With the water
-loads $X_R$, $Y_R$, $N_R$ from Simos's model, $m_{26}=Mx_{CG}+M_{26}$ and $I_{66}=I_Z+M_{66}$ (yaw inertia about
-midship), the manoeuvring equations in surge, sway and yaw are
+The hawser pulls the attachment point towards the buoy with a force $F_H$. Along and across the ship this gives
+$F_X=F_H\cos(\gamma+\psi)$, $F_Y=-F_H\sin(\gamma+\psi)$ and a yaw moment $-x_AF_H\sin(\gamma+\psi)$. The
+water loads $X_R$, $Y_R$ and $N_R$ are taken from Simos's model. They are made up of the friction drag along the hull,
+the sideways drag on the hull, a lift force that appears when the current meets the hull at an angle, and the Munk
+moment. Writing $m_{26}=Mx_{CG}+M_{26}$ and $I_{66}=I_Z+M_{66}$ (the yaw inertia about midship), the equations of
+motion in surge, sway and yaw are
 \begin{equation}
 \begin{aligned}
 (M+M_{11})\dot u-(M+M_{22})vr-m_{26}r^2&=X_R+F_H\cos(\gamma+\psi),\\
@@ -114,9 +120,10 @@ midship), the manoeuvring equations in surge, sway and yaw are
 I_{66}\dot r+m_{26}(\dot v+ur)&=N_R-x_AF_H\sin(\gamma+\psi).
 \end{aligned}
 \end{equation}
-Since the hawser length is fixed, $F_H$ is an unknown. Writing $\dot u=L_H s\,\ddot\gamma+a_u$ and
-$\dot v=L_H c\,\ddot\gamma-x_A\ddot\psi+a_v$, with $s=\sin(\gamma+\psi)$, $c=\cos(\gamma+\psi)$ and $a_u$, $a_v$ the
-known remainders, turns the three equations into a linear system that we solve at every time step:
+Because the hawser length is fixed, $F_H$ is unknown and has to be solved for along with the motion. We
+write $\dot u=L_H s\,\ddot\gamma+a_u$ and $\dot v=L_H c\,\ddot\gamma-x_A\ddot\psi+a_v$, where $s=\sin(\gamma+\psi)$,
+$c=\cos(\gamma+\psi)$, and $a_u$, $a_v$ collect the terms that do not involve the accelerations. The three equations
+then become a linear system, which we solve at every time step:
 {\small
 \begin{equation}
 \begin{bmatrix}
@@ -142,189 +149,193 @@ N_R-m_{26}(a_v+ur)
 \end{minipage}\hfill
 \begin{minipage}[b]{0.5\linewidth}\centering
 \includegraphics[width=\linewidth]{fig02_pitchfork}
-\caption{Rest heading against $x_A/L$ ($L_H/L=0.5$, $C_F=0.05$).}
+\caption{Rest heading against attachment point ($L_H/L=0.5$, $C_F=0.05$); solid lines are stable, dashed unstable.}
 \label{fig:pitchfork}
 \end{minipage}
 \end{figure}
 
-\textbf{Current speed.} Time is measured as $t^*=Ut/L$, the time the current takes to pass one ship length. In these
-units the current speed survives only through the skin-friction coefficient $C_F$, which falls as the current speeds
-up, so we use $C_F$ as the speed parameter. It is about 0.02--0.05 for
-the 1:90 tank model and about 0.010 for the real ship in a 1~m/s current. When the ship trails straight, the hawser
-tension equals the friction drag, $\FHz=C_F\tfrac12\rho U^2LT$, and all tug, wind and thruster forces are given as
-multiples of $\FHz$.
+\textbf{Current speed.} We measure time as $t^*=Ut/L$, the time the current takes to travel one ship length. The
+current speed then drops out of the equations except through the skin-friction coefficient $C_F$, which falls as the
+current gets faster, so we use $C_F$ as the parameter instead. When the ship trails straight the hawser tension balances
+the friction drag, $\FHz=C_F\tfrac12\rho U^2LT$, and other forces are given as fractions of it.
 
-\textbf{Stability and limit cycles.} A rest position is stable when all four eigenvalues $\lambda=\sigma\pm i\omega$ of
-the linearised system have negative real parts. A real eigenvalue crossing zero signals a pitchfork or a fold, and a
-complex pair crossing the imaginary axis signals a Hopf bifurcation. Limit cycles were found by simulation and, near a Hopf point, by a
-shooting method, with Floquet multipliers for their stability. Our Hopf boundary agrees with Simos's published curve to within $+0.5$\,\% on average
-(Fig.~\ref{fig:hawser}a).
+\textbf{Stability and limit cycles.} To decide whether a rest position is stable, we linearise the equations about it
+and look at the four eigenvalues $\lambda=\sigma\pm i\omega$. If all of them have negative real parts, small disturbances
+die out. A real eigenvalue passing through zero points to a pitchfork or a fold, while a complex pair crossing the
+imaginary axis points to a Hopf bifurcation. Limit cycles were found by running long simulations and, near the Hopf
+points, by a shooting method, and their stability was checked with Floquet multipliers. Our stability boundary is very close
+to the one published by Simos (Fig.~\ref{fig:hawser}a).
 
-\textbf{Initial conditions.} Each run starts from straight trailing with a small nudge, $\gamma=3^\circ$,
-$\psi=1^\circ$ and zero rates. In parameter sweeps each run starts from where the previous one ended, and sweeping in
-both directions reveals any hysteresis. In the control
-studies the runs start from the fully developed fishtail, with the control switched on at $t^*=0$, and in the wind
-study they start with the ship resting at an angle to port.
-
+\textbf{Initial conditions.} Unless stated otherwise, each run starts with the ship trailing straight and a small nudge
+of $\gamma=3^\circ$ and $\psi=1^\circ$, with zero rates. In a sweep each run starts where the previous one ended, and
+we swept both ways to look for hysteresis. Control runs start from a fully developed fishtail, and wind runs from the
+ship resting at an angle to port.
 
 \section{Results}\label{sec:results}
 
 \subsection{Attachment point: pitchfork}
 \begin{itemize}
-\item \textbf{Set-up:} $x_A/L$ varied (0 = midship, 0.5 = bow); $L_H/L=0.5$ and a high friction $C_F=0.05$ held
-fixed, so the ship never fishtails here.
-\item At rest the hawser force drops out of the equations, leaving
-\[
-N_R(\psi)-x_A\,Y_R(\psi)=0,
-\]
-so the rest heading depends only on $x_A/L$: the water's turning moment about the hawser point must vanish.
-\item Forward of $x_A/L=0.359$ the hull's side force acts like a weathervane tail and the ship trails straight. Aft of
-it the Munk moment wins and the ship settles at a steady angle to port or starboard, e.g.\ $\psi=10.3^\circ$ at
-$x_A/L=0.25$: a pitchfork (Fig.~\ref{fig:pitchfork}).
-\item A real eigenvalue (a slow sideways drift) crosses zero. Just past the pitchfork, straight trailing has $+0.034$ and
-the angled positions $-0.034$, an exchange of stability.
-\item It is supercritical: the new branches are stable and grow from zero. They grow linearly (log--log slope 1.00), not
-as a square root, because cross-flow drag varies as $\psi|\psi|$, giving $\dot\psi=r\psi-q\psi|\psi|$ in place of
-Strogatz's $\dot x=rx-x^3$.
+\item We moved the attachment point from midship towards the bow, with the hawser at half the ship length and the
+friction high enough that the ship could not fishtail.
+\item When the ship is at rest, the hawser force can be eliminated from the equations, which leaves
+\begin{equation}
+N_R(\psi)-x_A\,Y_R(\psi)=0.
+\end{equation}
+The water's turning moment about the attachment point must therefore be zero, so the rest heading depends only on
+where the hawser is tied.
+\item When the hawser is tied well forward, the sideways force on the hull acts behind the attachment point, like the
+tail of a weathervane, and keeps the ship pointing into the current. Moving the attachment point aft weakens this effect, and at $x_A/L=0.359$ the Munk moment takes over. Aft of this
+point straight trailing becomes unstable and the ship settles at a steady angle, either to port or to starboard
+(Fig.~\ref{fig:pitchfork}). Both sides are equally likely, so this is a pitchfork bifurcation, and since the angled
+positions are stable and grow from zero, it is supercritical.
+\item Unlike the standard pitchfork, the angle grows in direct proportion to the distance $r$ past the critical point,
+not with its square root. This is because the restoring force comes from the sideways drag, which varies as
+$\psi|\psi|$. The reduced equation is therefore $\dot\psi=r\psi-q\psi|\psi|$, with $q>0$, instead of $\dot x=rx-x^3$.
 \end{itemize}
 
 \subsection{Friction: Hopf bifurcation}
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{fig03_friction}
-\caption{Effect of friction ($x_A/L=L_H/L=0.5$): swing amplitude of (a) $\gamma$ and (b) $\psi$, and (c) the largest (open)
-and smallest (filled) hawser force. $\bullet$ marks the Hopf point.}
+\centering\includegraphics[width=0.8\linewidth]{fig03_friction}
+\caption{Effect of friction, with the hawser at the bow and $L_H/L=0.5$: swing amplitude of (a) the hawser angle and (b)
+the heading, and (c) the largest (open) and smallest (filled) hawser force over a swing. $\bullet$ marks the Hopf
+point.}
 \label{fig:friction}
 \end{figure}
 \begin{itemize}
-\item \textbf{Set-up:} $C_F$ varied (lower = faster current); hawser at the bow ($x_A/L=0.5$) and $L_H/L=0.5$.
-\item The ship on its hawser behaves like a pendulum whose restoring force is the tension $\FHz$, which is proportional
-to $C_F$.
-\item A complex pair $\lambda=\sigma\pm i\omega$ crosses the imaginary axis ($\sigma=0$, $\omega\ne0$) at
-$C_F=0.0425$, with $\omega=0.738\,U/L$, a period of $8.5\,L/U$. This is a Hopf bifurcation.
-\item Below it the swing grows and levels off at a fixed size: $\gamma=\pm33^\circ$, $\psi=\pm11^\circ$ at $C_F=0.03$,
-and $\gamma=\pm72^\circ$ at $C_F=0.013$ (Fig.~\ref{fig:friction}).
-\item Sweeps down and up give the same curve, so there is no hysteresis and the Hopf bifurcation is supercritical.
-Floquet multipliers confirm that the cycles are stable.
-\item The amplitude $a$ grows in proportion to the distance past the Hopf point (slope 0.98), since averaging with
-quadratic drag gives $\dot a=\mu a-ca^2$ and hence $a^*=\mu/c$.
-\item Below $C_F\approx0.017$ the hawser tension would turn negative for part of each swing, which a real rope cannot do.
+\item With the hawser at the bow, well forward of the pitchfork point, the ship behaves much like a pendulum pulled back
+by the hawser tension. That tension equals the friction drag, so lowering $C_F$ (a faster current) weakens the pull.
+\item At high friction any sideways swing simply dies out. As $C_F$ is lowered, a pair of complex eigenvalues moves
+towards the imaginary axis and crosses it at $C_F=0.0425$. This is a Hopf bifurcation.
+\item Below this value a small disturbance grows into a swing of fixed size, the fishtailing limit cycle, and the lower
+the friction, the larger the swing (Fig.~\ref{fig:friction}).
+\item Sweeping the friction down and then back up gave the same curve, with no jump, so the Hopf bifurcation is
+supercritical. The Floquet multipliers also show that the cycles are stable.
+\item For the same reason as in the pitchfork case, the amplitude $a$ grows in proportion to the distance $\mu$ past the
+Hopf point. Averaging over one swing gives $\dot a=\mu a-ca^2$, and the amplitude settles at $a=\mu/c$.
+\item At the lowest friction values the hawser tension would have to become negative for part of each swing
+(Fig.~\ref{fig:friction}c), which a real rope cannot do.
 \end{itemize}
 
 \subsection{Hawser length: Hopf bifurcation}
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{fig04_hawser_length}
-\caption{Effect of hawser length. (a) Hopf boundary of straight trailing, compared with Simos \cite{simos}; the dotted
-line marks $C_F=0.03$. (b) Swing amplitude at $C_F=0.03$ for increasing and decreasing hawser length.}
+\centering\includegraphics[width=0.8\linewidth]{fig04_hawser_length}
+\caption{Effect of hawser length. (a) Stability boundary of straight trailing compared with Simos \cite{simos}; the ship
+fishtails below the curve, and the dotted line marks the friction used in (b). (b) Swing amplitude at $C_F=0.03$ as the
+hawser length is increased and then decreased.}
 \label{fig:hawser}
 \end{figure}
 \begin{itemize}
-\item \textbf{Set-up:} $L_H/L$ varied; hawser at the bow and $C_F=0.03$.
-\item A short hawser is a stiff, well-damped pendulum. The Hopf condition $\sigma(L_H)=0$ is met at $L_H/L=0.202$, a
-hawser of about 65~m, and any longer hawser fishtails.
-\item Over all lengths (Fig.~\ref{fig:hawser}a) the boundary rises from $C_F=0.0298$ at $L_H/L=0.2$ to $0.0478$ at
-$1.0$, so shorter hawsers are safer. The real ship, at $C_F\approx0.010$, fishtails for all but the shortest hawsers.
-\item Sweeps of increasing and decreasing length give the same swing, to within $0.05^\circ$. It grows from zero at the
-Hopf point and every cycle is stable, so this Hopf bifurcation is also supercritical (Fig.~\ref{fig:hawser}b).
-\item The swing angle $\gamma$ peaks at about $\pm33^\circ$ near $L_H/L=0.5$ and then falls slowly, but the bow's
-sideways sweep keeps growing, from $\pm87$~m at $L_H/L=0.5$ to $\pm176$~m at $1.5$, while the heading swing levels off
-near $\pm14.5^\circ$.
+\item Here the friction was fixed at $C_F=0.03$ and the hawser length was changed. A short hawser behaves like a stiff
+pendulum whose swing is well damped, but the damping drops as the hawser gets longer.
+\item At $L_H/L=0.202$, a hawser of about 65~m, the same complex pair crosses the imaginary axis. With any longer hawser
+the ship fishtails.
+\item Repeating this at other friction values gives the stability boundary in Fig.~\ref{fig:hawser}a. A shorter hawser
+keeps the ship stable down to lower friction.
+\item Increasing the length and then decreasing it again gave the same swing, growing from zero at the Hopf point
+(Fig.~\ref{fig:hawser}b), so this bifurcation is supercritical as well.
 \end{itemize}
 
 \subsection{Wind: imperfect pitchfork}
 \begin{figure}[t]
-\centering\includegraphics[width=0.93\linewidth]{fig05_wind}
-\caption{Effect of a side wind. (a) Imperfect pitchfork for a beam wind of $0.20\,\FHz$ from port, over the no-wind diagram. (b)
-Hysteresis at $x_A/L=0.25$; simulated sweeps follow the stable branches and jump just past the folds.}
+\centering\includegraphics[width=0.8\linewidth]{fig05_wind}
+\caption{Effect of a side wind. (a) Rest heading against attachment point for a side wind of $0.20\,\FHz$ from port,
+drawn over the no-wind pitchfork. (b) Hysteresis at $x_A/L=0.25$; the simulated sweeps follow the stable branches and
+jump just past the folds.}
 \label{fig:wind}
 \end{figure}
 \begin{itemize}
-\item \textbf{Set-up:} wind force $F_w/\FHz$ and direction varied; $x_A/L=0.25$ (aft of the pitchfork), $L_H/L=0.5$
-and $C_F=0.05$. The wind is a constant force acting at midship.
-\item A side wind breaks the mirror symmetry. The pitchfork splits into one smooth branch and one that ends at a fold
-(Fig.~\ref{fig:wind}a). The reduced equation is Strogatz's imperfect pitchfork with $\psi|\psi|$ in place of $x^3$,
-\[
-\dot\psi=h+r\psi-q\psi|\psi|,\qquad \text{folds at } h=\pm\frac{r^2}{4q},
-\]
-where $h$ is the side part of the wind force.
-\item The ship keeps its side until the wind passes the fold, at $\pm0.153\,\FHz$ for a beam wind, and then swings
-across. It does not swing back when the wind drops: hysteresis (Fig.~\ref{fig:wind}b).
-\item At the fold a stable and an unstable rest position meet with a zero eigenvalue and vanish (saddle-node). Other
-directions need more wind, and wind from ahead or astern keeps the pitchfork perfect.
-\item The ship ends up on the upwind side. The wind acts aft of the hawser point and turns the bow into the wind, and the
-hull's lift in the current then carries the ship that way.
+\item A steady wind from one side breaks the port--starboard symmetry. We modelled it as a constant force at midship, and tied the hawser at $x_A/L=0.25$, aft of the pitchfork
+point, where the ship can rest on either side.
+\item With the wind, the pitchfork splits into two separate branches (Fig.~\ref{fig:wind}a). One side exists for every
+attachment point. The other only exists aft of a fold, where a stable and an unstable rest position meet and disappear
+in a saddle-node bifurcation.
+\item This is an imperfect pitchfork \cite{strogatz}, again with $\psi|\psi|$ in place of the cubic term,
+\begin{equation}
+\dot\psi=h+r\psi-q\psi|\psi|,\qquad \text{with folds at } h=\pm\frac{r^2}{4q},
+\end{equation}
+where $h$ is the sideways push of the wind.
+\item Between the two folds both sides are stable, so the ship stays on whichever side it started on. Against a wind from
+the other side it holds on until the wind passes the fold, about $0.15\,\FHz$ for a wind straight from the side, then
+swings across and does not come back when the wind drops. The sweeps in Fig.~\ref{fig:wind}b follow this hysteresis
+loop.
+\item We expected the ship to be pushed downwind, but it ends up on the side the wind comes from. The wind acts aft of
+the attachment point and turns the bow towards it, and the lift on the angled hull then pulls the ship over.
 \end{itemize}
 
 \subsection{Control by tug}
 \begin{figure}[t]
-\centering\includegraphics[width=0.93\linewidth]{fig06_tug}
-\caption{(a) Hold-back tug at $C_F=0.03$: the swing shrinks to a Hopf point. (b) Hopf boundary with and without control at
-$x_A/L=0.5$; the thruster uses the gains $\bigstar$ of Fig.~\ref{fig:thruster}.}
+\centering\includegraphics[width=0.8\linewidth]{fig06_tug}
+\caption{(a) Hold-back tug at $C_F=0.03$: the swing shrinks to zero at a Hopf point. (b) Stability boundary with the
+hawser at the bow, without control, with the tug, and with the stern thruster of Section~\ref{sec:thruster}; the ship
+fishtails below each curve.}
 \label{fig:tug}
 \end{figure}
 \begin{itemize}
-\item \textbf{Set-up:} tug pull $F_{tug}/\FHz$ and $C_F$ varied; hawser at the bow and $L_H/L=0.5$.
-\item A hold-back tug at the stern pulls steadily downstream. It raises the hawser tension to $\FHz+F_{tug}$, and once
-the bow swings off, the sideways part of its pull, about $F_{tug}\psi$, acts like a weathervane tail.
-\item At $C_F=0.03$ the swing shrinks linearly with the pull and disappears at a Hopf point, $F_{tug}=0.301\,\FHz$
-(Fig.~\ref{fig:tug}a).
-\item A faster current needs much more pull: $0.66\,\FHz$ at $C_F=0.022$ and $2.24\,\FHz$ at $C_F=0.010$, the real ship
-at about 1~m/s.
-\item A pull of $0.5\,\FHz$ lowers the Hopf friction at $L_H/L=0.5$ from $0.0425$ to $0.025$ (Fig.~\ref{fig:tug}b).
+\item Starting from the fishtailing case at $C_F=0.03$, we first tried a hold-back tug pulling steadily downstream
+from the stern. Its pull adds to the hawser tension, and when the bow swings
+off line, the sideways part of the pull drags the stern back.
+\item The swing gets smaller as the pull is increased, and it disappears at a Hopf point once the tug pulls with about
+$0.3\,\FHz$ (Fig.~\ref{fig:tug}a).
+\item A faster current needs a much stronger pull. A tug pulling with half the hawser tension moves the stability
+boundary to lower friction, but by less than the stern thruster described next (Fig.~\ref{fig:tug}b).
 \end{itemize}
 
-\subsection{Control by stern thruster}
+\subsection{Control by stern thruster}\label{sec:thruster}
 \begin{figure}[t]
-\centering\includegraphics[width=0.86\linewidth]{fig07_thruster}
-\caption{Stern thruster at $C_F=0.03$. (a) Decay rate over the gain plane; $\bigstar$ marks the least-thrust gains. (b)
-Swing left after $600\,t^*$ against the thrust limit; the shaded band is bistable.}
+\centering\includegraphics[width=0.7\linewidth]{fig07_thruster}
+\caption{Stern thruster at $C_F=0.03$. (a) Decay rate of a small disturbance for different gains; $\bigstar$ marks the
+gains that need the least thrust. (b) Swing left after a long run against the thrust limit; the shaded band is
+bistable.}
 \label{fig:thruster}
 \end{figure}
 \begin{itemize}
-\item \textbf{Set-up:} gains $k_d$, $k_p$ and thrust limit varied; $x_A/L=L_H/L=0.5$ and $C_F=0.03$.
-\item The ship's own stern thruster, at $x_T=-L/2$, follows a PD law on the heading:
-\[
+\item The second option was the tanker's own stern thruster, at $x_T=-L/2$, driven by a PD controller on the heading,
+\begin{equation}
 N_c^*=-k_p\psi-k_dr^*,\qquad Y_T=\frac{N_c}{x_T},\qquad |Y_T|\le\text{limit}\times\FHz,
-\]
+\end{equation}
 where $N_c^*=N_c/(\tfrac12\rho U^2L^2T)$ and $r^*=rL/U$.
-\item $k_d$ adds the damping that the Hopf instability lacks: $k_d=0.0064$ alone stops the swing, or $k_p=0.0131$ alone.
-\item The gains needing the least thrust for a decay rate $\sigma=-\max\operatorname{Re}\lambda\ge0.05\,U/L$ are
-$k_p=0.004$, $k_d=0.012$, with a peak thrust of $0.082\,\FHz$ (Fig.~\ref{fig:thruster}a).
-\item One eigenvalue, $-0.221\,U/L$, a slow sideways drift that heading control cannot see, never moves, so
-$\sigma\le0.22$.
-\item A thrust limit does not change the eigenvalues but matters for large swings. Between $0.0063$ and
-$0.0113\,\FHz$ the system is bistable: the full fishtail survives while a small nudge dies out
-(Fig.~\ref{fig:thruster}b).
-\item With these gains the Hopf friction drops to $0.0099$ at $L_H/L=0.5$, and for $L_H/L\ge0.55$ fishtailing is gone at
-every $C_F$ (Fig.~\ref{fig:tug}b).
+\item The proportional gain $k_p$ works like a spring that turns the bow back towards the current, while the derivative
+gain $k_d$ works like a damper that resists turning.
+\item Fishtailing is caused by too little damping, so $k_d$ is the more useful gain. On its own, $k_d=0.0064$ stops the
+swing.
+\item We chose the gains that need the least thrust while still damping a disturbance reasonably quickly, $k_p=0.004$ and
+$k_d=0.012$ ($\bigstar$ in Fig.~\ref{fig:thruster}a). Higher gains eventually stop helping, because one slow
+sideways drift of the ship leaves the heading unchanged, so a heading controller cannot correct it.
+\item A thrust limit does not change the eigenvalues, since the thruster is idle while the ship trails straight, but it
+matters for large swings. For a range of limits the system is bistable (Fig.~\ref{fig:thruster}b): a small disturbance
+still dies out, but a fully developed fishtail carries on because the thruster is too weak.
 \end{itemize}
 
 \section{Conclusions and limitations}
-Each behaviour of the moored ship matches a standard bifurcation (Table~\ref{tab:summary}), and because the limiting
-force is quadratic drag the branches grow linearly.
+\enlargethispage{2\baselineskip}
+Each behaviour of the moored tanker matches a standard bifurcation (Table~\ref{tab:summary}). Moving the attachment point aft gives a supercritical pitchfork, and lowering the friction or
+lengthening the hawser gives a supercritical Hopf bifurcation, which is where fishtailing begins. A side wind turns the
+pitchfork into an imperfect one with hysteresis. Both a tug and a stern thruster can stop the fishtailing.
+
 \begin{table}[H]
 \centering\footnotesize
 \caption{Bifurcations found in the six cases.}
 \label{tab:summary}
+\renewcommand{\arraystretch}{0.92}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Case & Parameter & Bifurcation & Threshold\\
+Case & Parameter & Bifurcation & Critical value\\
 \midrule
 Attachment point & $x_A/L$ & Supercritical pitchfork & 0.359\\
 Friction & $C_F$ & Supercritical Hopf & 0.0425\\
-Hawser length & $L_H/L$ & Supercritical Hopf & 0.202 ($C_F=0.03$)\\
-Wind & $F_w/\FHz$ & Imperfect pitchfork, hysteresis & folds at $\pm0.153$ (beam wind)\\
-Tug & $F_{tug}/\FHz$ & Hopf & 0.301 ($C_F=0.03$)\\
-Thruster & $k_d$, $k_p$ & Hopf, bistable with a thrust limit & $k_d=0.0064$ or $k_p=0.0131$\\
+Hawser length & $L_H/L$ & Supercritical Hopf & 0.202 (at $C_F=0.03$)\\
+Side wind & $F_w/\FHz$ & Imperfect pitchfork, hysteresis & fold at 0.153 (wind from the side)\\
+Hold-back tug & $F_{tug}/\FHz$ & Hopf & 0.301 (at $C_F=0.03$)\\
+Stern thruster & $k_d$ (with $k_p=0$) & Hopf, bistable with a thrust limit & 0.0064 (at $C_F=0.03$)\\
 \bottomrule
 \end{tabular}
 \end{table}
+
 \begin{itemize}
-\item The hawser is rigid. In a separate run with a measured nylon rope law \cite{huang} the boundaries moved by less
-than 5\,\%, but at 1~m/s the rope was slack 74\,\% of the time and snatch loads reached $14\,\FHz$.
-\item Flume tests have shown a subcritical Hopf bifurcation \cite{aghamohammadi}, unlike our model, so the type may
-depend on the set-up.
-\item The wind is a constant force, tug and thruster sizes are ratios as we found no cited VLCC values, and the tug
-as a cure for fishtailing is a result of our model only.
+\item We treated the hawser as rigid. With a stretchy nylon rope \cite{huang} the boundaries hardly changed, but the
+rope was slack for most of each swing and then snapped tight, with loads many times the steady tension.
+\item Flume tests \cite{aghamohammadi} found a subcritical Hopf bifurcation, unlike our model, so the set-up may matter.
+\item The wind is a constant force, and we found no published tug or thruster sizes to use.
 \item An interactive version of these results is available at\\
 \url{https://aaravpatel007.github.io/Moored-Tanker-Fishtailing/interactive/}.
 \end{itemize}

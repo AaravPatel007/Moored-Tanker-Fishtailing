@@ -19,9 +19,9 @@ from matplotlib.patches import Arc
 from experiments.E03_pitchfork.run import draw_pitchfork
 from experiments.E10_wind.run import draw_diagram, no_wind_reference, s_curve, signed_beam, sweep, windy
 from fishtail import continuation as co
-from fishtail import control, hydro
+from fishtail import control
 from fishtail import model_rigid as mr
-from fishtail.params import SEA_WATER, SIMOS_FIG53, VIDAL_100
+from fishtail.params import SIMOS_FIG53, VIDAL_100
 from fishtail.plotting import COLORS, INK, INK_2, MUTED, ROOT, draw_mooring, plot_branch, use_style
 
 OUT = Path(__file__).resolve().parent / "figures"
@@ -235,7 +235,7 @@ def fig_tug():
     xs, ys = np.concatenate([ratios[has], [crit]]), np.concatenate([amps[has], [0.0]])
     a1.plot(xs, ys, color=COLORS[0], label=r"swing amplitude of $\gamma$")
     a1.plot(xs, -ys, color=COLORS[0])
-    a1.plot(crit, 0, "o", color=INK, ms=5.5, zorder=5, label=rf"Hopf, $F_{{tug}}$ = {crit:.3f} $F_{{H0}}$")
+    a1.plot(crit, 0, "o", color=INK, ms=5.5, zorder=5, label="Hopf point")
     a1.set_xlabel(r"tug pull $F_{tug}/F_{H0}$")
     a1.set_ylabel(r"$\gamma$ [deg]")
     a1.legend(loc="upper right")
@@ -251,9 +251,6 @@ def fig_tug():
         none = np.isnan(curve)
         if none.any():
             a2.plot(L[none], np.full(none.sum(), 0.0009), "x", color=c, ms=3.5, mew=1.0)
-    for U in (0.5, 1.0, 2.0):
-        a2.axhline(hydro.friction_coefficient(U, VIDAL_100, SEA_WATER), color=MUTED, lw=0.7, ls=":")
-    a2.text(1.5, 0.0118, "real ship, 0.5–2 m/s", fontsize=7.2, ha="right", color=INK_2)
     a2.text(0.60, 0.0032, r"×: no fishtailing at any $C_F$", fontsize=7.2, color=INK_2)
     a2.set_xlabel(r"hawser length $L_H/L$")
     a2.set_ylabel(r"Hopf friction $C_F$")
