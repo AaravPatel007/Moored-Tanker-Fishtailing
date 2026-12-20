@@ -1,7 +1,7 @@
 """E05 - How big is the fishtailing swing, and is the Hopf bifurcation super- or subcritical?
 
 Run from the project root (takes a few minutes: every point is a long simulation):
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E05_limit_cycles.run
+    python -m experiments.E05_limit_cycles.run
 
 Knob: friction coefficient C_F (swept down, then up), and hawser length L_H/L. Vidal de Negreiros 100 %, x_A/L = 0.5.
 Writes figures to figures/E05_limit_cycles/ and numbers to data/E05_limit_cycles/.

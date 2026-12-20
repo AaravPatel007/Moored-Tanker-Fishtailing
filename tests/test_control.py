@@ -1,4 +1,4 @@
-"""Control checks (step 8, decision D31): the stern thruster with PD heading control, and the hold-back tug
+"""Control checks (experiment E08): the stern thruster with PD heading control, and the hold-back tug
 (a steady pull downstream at the stern, built from the wind force with beta_W = 0 and x_W = stern)."""
 
 from dataclasses import replace

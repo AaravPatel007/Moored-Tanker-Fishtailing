@@ -13,13 +13,13 @@ States: (gamma, psi, gamma_dot, psi_dot).
 The equations come from derivations/rigid_hawser.py (sympy); results in derivations/rigid_hawser_results.md.
     kinematics (eq. 5.2):  u = U cos psi + L_H gamma_dot sin(gamma + psi)
                            v = -U sin psi + L_H gamma_dot cos(gamma + psi) - x_A psi_dot,     r = psi_dot
-    hawser loads (eq. B.3; the '+' printed in eq. 5.3 is a misprint, open issue 4):
+    hawser loads (eq. B.3; the '+' printed in eq. 5.3 is a misprint):
                            F_X = F_H cos(gamma + psi),  F_Y = -F_H sin(gamma + psi),  N = -x_A F_H sin(gamma + psi)
-    equations of motion (eq. 5.1) with the Munk term inside C6C (decision D4).
+    equations of motion (eq. 5.1) with the Munk term inside C6C.
 The hawser force F_H is whatever keeps the hawser length fixed, so it is an unknown like the two accelerations:
 at every instant we solve 3 linear equations for (gamma_ddot, psi_ddot, F_H).
 
-Wind (decision D28, experiment E10): a steady force of fixed size and fixed direction in EARTH axes, acting at a
+Wind (experiment E10): a steady force of fixed size and fixed direction in EARTH axes, acting at a
 point x_W on the centreline (default: midship). Its size is given as C_W = F_wind / ((1/2) rho U^2 L T), the same
 scale as the current forces, so trailing straight F_wind / F_H0 = C_W / C_F. beta_W is the direction the wind comes
 FROM, measured from +X (upstream) towards +Y (port): 0 = from ahead, like the current; 90 deg = from port; 180 deg =
@@ -27,7 +27,7 @@ from astern. The wind does not change with the ship's heading (no wind coefficie
 
 Two ways to measure time:
     rhs()       seconds (used to show that current speed only matters through C_F, experiment E02);
-    rhs_star()  t* = U t / L, rates in units of U/L (used for all bifurcation work: then U drops out, D1).
+    rhs_star()  t* = U t / L, rates in units of U/L (used for all bifurcation work: then U drops out).
 """
 
 from dataclasses import dataclass
@@ -47,13 +47,13 @@ class Rigid:
     hull: Hull
     x_A_L: float  # attachment point, forward of midship, as a fraction of L [-]   (pitchfork knob)
     L_H_L: float  # hawser length as a fraction of L [-]                            (Hopf knob)
-    C_F: float  # surge friction coefficient C0 of eq. (3.20) [-]                 (stands for current speed, D1)
+    C_F: float  # surge friction coefficient C0 of eq. (3.20) [-]                 (stands for current speed)
     fluid: Fluid = SEA_WATER
     U: float = 1.0  # current speed [m/s]. Results in t* do not depend on it while C_F is held fixed.
     C_W: float = 0.0  # wind force / ((1/2) rho U^2 L T) [-]; 0 = no wind                 (imperfection size, E10)
     beta_W: float = 0.0  # direction the wind comes FROM, from +X towards +Y (port) [rad]  (imperfection direction)
     x_W_L: float = 0.0  # where the wind force acts, forward of midship, fraction of L [-]
-    # Stern thruster with PD heading control (step 8, D31; fishtail/control.py). Zero gains = no control.
+    # Stern thruster with PD heading control (E08; fishtail/control.py). Zero gains = no control.
     k_p: float = 0.0  # proportional gain: yaw moment per radian of heading, in (1/2) rho U^2 L^2 T [-]
     k_d: float = 0.0  # derivative gain: yaw moment per unit of r* = r L/U, same scale [-]
     thrust_limit: float = np.inf  # largest thruster force, as a fraction of F_H0 [-]  (PLACEHOLDER values)
@@ -106,10 +106,10 @@ def accelerations(state, s):
 
     u, v, r = velocities(state, s)
     X_R, Y_R, N_R = hydro.current_forces(u, v, r, h, s.fluid, s.C_F)  # water force on the hull
-    if s.C_W != 0.0:  # add the wind (D28); with C_W = 0 the model is exactly the one of steps 3-6
+    if s.C_W != 0.0:  # add the wind; with C_W = 0 the model is exactly the windless one
         X_w, Y_w, N_w = wind_forces(psi, s)
         X_R, Y_R, N_R = X_R + X_w, Y_R + Y_w, N_R + N_w
-    if control.is_on(s):  # add the stern thruster (D31): a side force Y_T at x_T, so also a yaw moment x_T Y_T
+    if control.is_on(s):  # add the stern thruster: a side force Y_T at x_T, so also a yaw moment x_T Y_T
         Y_T = control.thruster_force(psi, psi_dot, s)
         Y_R, N_R = Y_R + Y_T, N_R + s.x_T_L * h.L * Y_T
 
@@ -190,7 +190,7 @@ def linear_matrices(s, simos_annex_b=False):
         Y_r, N_r from the 'wing' yaw-rate terms of eq. (4.37) (the other yaw-rate terms are second order).
     simos_annex_b=True drops the lift caused by the sideways velocity (L_H gamma' - x_A psi') from the damping,
     as Simos's eq. B.13 does (he writes the lift with the heading psi only). Used only to compare with his Fig. 5.3.
-    Also covered (step 8, D31): a steady force along the current line (wind or a hold-back tug, sin beta_W = 0), and
+    Also covered (E08): a steady force along the current line (wind or a hold-back tug, sin beta_W = 0), and
     the stern thruster while it is below its limit (near straight it always is).
     """
     if s.C_W != 0.0 and abs(np.sin(s.beta_W)) > 1e-12:
@@ -226,7 +226,7 @@ def linear_matrices(s, simos_annex_b=False):
     C = np.array([[F_H, F_H + U * Y_v - c * F_w],
                   [F_H * x_A, F_H * x_A + U * N_v - x_W * c * F_w]])
     if control.is_on(s):
-        # Stern thruster, linear part (D31): Y_T = N_c / x_T with N_c = -K (k_p psi + k_d (L/U) psi'), K = (1/2) rho
+        # Stern thruster, linear part: Y_T = N_c / x_T with N_c = -K (k_p psi + k_d (L/U) psi'), K = (1/2) rho
         # U^2 L^2 T. Moved to the left-hand side it adds to the psi column of C (k_p) and of B (k_d).
         K = 0.5 * rho * U**2 * L**2 * T
         x_T = s.x_T_L * L
@@ -254,7 +254,7 @@ def linear_jacobian_star(s, simos_annex_b=False):
 def simulate(s, state0_star, t_end_star, n_out=2001, rtol=1e-9, atol=1e-11):
     """Integrate rhs_star from t* = 0 to t_end_star. Returns t* (n_out,) and states (4, n_out).
 
-    Tight tolerances as the brief asks: near a bifurcation transients are slow and errors would pile up.
+    Tight tolerances: near a bifurcation transients are slow and errors would pile up.
     """
     t_eval = np.linspace(0.0, t_end_star, n_out)
     sol = solve_ivp(rhs_star, (0.0, t_end_star), np.asarray(state0_star, dtype=float), args=(s,),

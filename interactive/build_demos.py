@@ -1,8 +1,8 @@
-"""Compute the data for the slider demos (decision D8: Python computes, the page plays back).
+"""Compute the data for the slider demos (Python computes, the page plays back).
 
 Run from the project root (takes several minutes; every slider position is a full simulation):
-    /home/aarav-patel/wec_rl/.venv/bin/python -m interactive.build_demos            # all three demos
-    /home/aarav-patel/wec_rl/.venv/bin/python -m interactive.build_demos pitchfork  # just one
+    python -m interactive.build_demos            # all three demos
+    python -m interactive.build_demos pitchfork  # just one
 
 Writes interactive/<demo>/data.js. It is JSON wrapped in one line of JavaScript
 (window.FISHTAIL_DEMOS["<demo>"] = {...}), because a web page opened straight from disk (file://) is not allowed to
@@ -368,7 +368,7 @@ def nudged_runs(s, targets, size_deg=0.5):
 def build_wind():
     """Two knobs: wind force (fraction of the steady hawser tension F_H0) and wind direction. Experiment E10."""
     s0 = mr.Rigid(HULL, x_A_L=0.25, L_H_L=0.5, C_F=0.05)  # as the pitchfork demo; aft of the pitchfork point
-    ratios = np.round(np.linspace(0.0, 0.4, 31), 4)  # steps of 0.4/30 = 0.0133 F_H0 (student asked for 3x finer)
+    ratios = np.round(np.linspace(0.0, 0.4, 31), 4)  # steps of 0.4/30 = 0.0133 F_H0
     betas = np.arange(-180, 181, 30)
     n1, n2 = ratios.size, betas.size
     setup = lambda i, j: replace(s0, C_W=float(ratios[i]) * s0.C_F, beta_W=np.radians(float(betas[j])))
@@ -416,7 +416,7 @@ def build_wind():
             "default": 0, "digits": 3,
             "help": "Size of the steady wind force on the ship, as a fraction of the hawser tension F_H0 when the "
                     "ship trails straight with no wind. It acts at midship and keeps its direction while the ship "
-                    "turns (decision D28)."}
+                    "turns."}
     knob2 = {"key": "beta_W", "label": "Wind from", "symbol": "β_W", "values": [int(b) for b in betas],
              "default": int(np.argmin(np.abs(betas - (-90)))), "digits": 0,
              "help": "Direction the wind comes from: 0° = from ahead (with the current), +90° = from port, "
@@ -441,13 +441,13 @@ def build_wind():
     return out
 
 
-# --- Control tabs (step 8, D31, experiment E08) -----------------------------------------------------------------------
+# --- Control tabs (experiment E08) ------------------------------------------------------------------------------------
 # Both tabs have two sliders but, unlike the wind tab, no history: every slider position is one run that starts from
 # the FULL UNCONTROLLED FISHTAIL (the control is switched on at t* = 0 while the ship is swinging).
 # Settings are stored knob-1-major (index = i1 * n2 + i2), like the wind tab. Runs are trimmed once settled.
 T_CTRL = 200.0  # length of each control run [t*]
 N_CTRL = 601  # frames per control run (3 per t*, as the other tabs)
-# Slider ranges, chosen from the E08 results (data/E08_control/summary.json). PLACEHOLDER thruster/tug sizes (D31).
+# Slider ranges, chosen from the E08 results (data/E08_control/summary.json). PLACEHOLDER thruster/tug sizes.
 TUG_MAX = 2.4  # largest tug pull on the slider [F_H0]
 KD_MAX, KP_MAX = 0.06, 0.03  # largest thruster gains on the sliders (the Hopf line and ★ lie well inside)
 LIMITS = (np.inf, 0.02, 0.01)  # thrust-limit switch [F_H0]: none / medium / small (PLACEHOLDER)
@@ -474,7 +474,7 @@ def control_run(s, start):
         # Still swinging at the end of the shown run although the straight position is stable: is it a lasting
         # fishtail (thrust limit, bistable), or a swing still slowly dying out (near the Hopf line it decays slowly)?
         # Run on for 300 t* (not stored) and compare the last two 100 t* windows. Where the straight position is
-        # unstable the swing cannot die out, so no check is needed (the student's suggestion: saves time).
+        # unstable the swing cannot die out, so no check is needed (saves time).
         t2, y2 = mr.simulate(s, y[:, -1], t_end_star=300.0, n_out=901, rtol=1e-8, atol=1e-10)
         a_last, a_prev = np.ptp(y2[0, -300:]), np.ptp(y2[0, -600:-300])
         if not (np.degrees(a_last) > 0.5 and a_last > 0.95 * a_prev):
@@ -514,14 +514,14 @@ def cycle_sweep(setups):
 
 
 def tug_setup(s, ratio):
-    """Hold-back tug: a steady pull ratio * F_H0 downstream at the stern (the wind force with beta_W = 0, D31)."""
+    """Hold-back tug: a steady pull ratio * F_H0 downstream at the stern (the wind force with beta_W = 0)."""
     return replace(s, C_W=float(ratio) * s.C_F, beta_W=0.0, x_W_L=X_TUG_L)
 
 
 TUG_RATIOS = np.round(np.concatenate([np.linspace(0.0, 1.0, 41), np.linspace(1.2, TUG_MAX, 7)]), 4)
 TUG_C_F = np.round(np.linspace(0.010, 0.058, 13), 4)  # 0.010 = real ship at about 1 m/s; 0.030 = the base case
 TUG_BASE = mr.Rigid(HULL, x_A_L=0.5, L_H_L=0.5, C_F=0.03)
-WORKERS = 10  # parallel processes (the student allowed up to 10 cores)
+WORKERS = 10  # parallel processes
 
 
 def tug_column(c):
@@ -579,7 +579,7 @@ def build_tug():
     knob = {"key": "tug_ratio", "label": "Tug pull", "symbol": "F_tug/F_H0", "values": r(ratios, 4),
             "default": 0, "digits": 3,
             "help": "Steady pull of a hold-back tug made fast at the stern, pulling downstream, as a fraction of the "
-                    "hawser pull F_H0 when the ship trails straight without a tug (PLACEHOLDER range, D31)."}
+                    "hawser pull F_H0 when the ship trails straight without a tug (PLACEHOLDER range)."}
     knob2 = {"key": "C_F", "label": "Friction", "symbol": "C_F", "values": r(C_Fs, 4),
              "default": int(np.argmin(np.abs(C_Fs - 0.03))), "digits": 4,
              "help": "Skin friction of the hull: faster current = smaller C_F (the only way current speed enters)."}

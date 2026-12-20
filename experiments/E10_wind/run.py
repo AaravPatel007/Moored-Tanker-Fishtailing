@@ -1,11 +1,11 @@
 """E10 - What does a steady wind from the side do to the pitchfork? (imperfect pitchfork, Strogatz section 3.6)
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E10_wind.run
+    python -m experiments.E10_wind.run
 
 Knobs: wind force (as a fraction of the steady hawser tension F_H0) and wind direction beta_W; the attachment point
 x_A/L is the pitchfork knob of E03. Rigid hawser, Vidal de Negreiros 100 %, L_H/L = 0.5, C_F = 0.05 (as E03 and the
-pitchfork demo: nothing fishtails, so only rest positions matter). Wind model: decision D28 (a constant force, fixed
+pitchfork demo: nothing fishtails, so only rest positions matter). Wind model: (a constant force, fixed
 in earth axes, acting at midship unless stated).
 Writes figures to figures/E10_wind/ and numbers to data/E10_wind/summary.json.
 Sign convention (Simos 2001): psi > 0 = bow turned to port, gamma > 0 = ship swung to port.

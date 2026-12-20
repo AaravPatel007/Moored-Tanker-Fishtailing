@@ -1,7 +1,7 @@
 """E03 - When does the ship stop trailing straight and sit at an angle? (pitchfork bifurcation)
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E03_pitchfork.run
+    python -m experiments.E03_pitchfork.run
 
 Knob: attachment point x_A/L (forward of midship; 0.5 = at the bow). Rigid hawser, Vidal de Negreiros 100 % and 40 %.
 Writes figures to figures/E03_pitchfork/ and numbers to data/E03_pitchfork/summary.json.

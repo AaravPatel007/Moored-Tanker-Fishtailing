@@ -65,14 +65,14 @@ def test_hopf_point_is_a_complex_pair_crossing(hull, x_A_L):
 @pytest.mark.parametrize("key, hull, tol", [("100", VIDAL_100, 0.06), ("40", VIDAL_40, 0.10)])
 def test_hopf_curve_matches_simos_fig_5_3(key, hull, tol):
     """Validation target: our Hopf boundary against Simos Fig. 5.3 (digitised, +-0.0005).
-    100 %: mean difference about +0.5 %; 40 %: about +5.6 % (open issue 18)."""
+    100 %: mean difference about +0.5 %; 40 %: about +5.6 % (cause unknown)."""
     s = mr.Rigid(hull, SIMOS_FIG53[key]["x_A_L"], 0.5, 0.03)
     ours = co.hopf_curve(s, SIMOS_FIG53["L_H_L"])
     assert np.allclose(ours, SIMOS_FIG53[key]["C_F"], rtol=tol)
 
 
 def test_eigenvalue_crossing_matches_time_domain():
-    """Step 4 check from the brief: either side of the eigenvalue crossing, a small disturbance really dies out or
+    """Check: either side of the eigenvalue crossing, a small disturbance really dies out or
     grows in a simulation."""
     s = mr.Rigid(VIDAL_100, 0.5, 0.5, 0.03)
     C_h = co.hopf_C_F(s)

@@ -194,7 +194,7 @@ input.scrub::-moz-range-thumb { background: var(--ink); width: 6px; height: 16px
 
   <div id="missing" class="missing" hidden>
     The data for this demo has not been computed yet. From the project folder run
-    <code>/home/aarav-patel/wec_rl/.venv/bin/python -m interactive.build_demos</code> and reload the page.
+    <code>python -m interactive.build_demos</code> and reload the page.
   </div>
 
   <section class="controls" aria-label="Controls">
@@ -331,7 +331,7 @@ input.scrub::-moz-range-thumb { background: var(--ink); width: 6px; height: 16px
       <ul>
         <li><b>Top view.</b> Buoy = ringed dot; the current comes from the right (the streaks show its direction, not its speed). Runs start from a small nudge (hawser 3°, bow 1° to port). A greyed-out button: that rest position does not exist here.</li>
         <li id="bif-help"></li>
-        <li id="control-help" hidden><b>Control.</b> Runs start from the full fishtail; the control switches on at t* = 0. <i>Tug</i> (amber): a steady pull downstream at the stern; when the ship swings, it pulls the stern back like a weathervane tail. <i>Thruster</i> (amber arrow, dashed at its limit): N* = −k<sub>p</sub> ψ − k<sub>d</sub> r*, a spring (k<sub>p</sub>) and a damper (k<sub>d</sub>) on the heading; amber line in the time trace, dotted = limit. "Swing dying out": still swinging at the end, but decaying (checked over 300 more t*). Tug range, thrust limits and stern positions are PLACEHOLDERs (D31).</li>
+        <li id="control-help" hidden><b>Control.</b> Runs start from the full fishtail; the control switches on at t* = 0. <i>Tug</i> (amber): a steady pull downstream at the stern; when the ship swings, it pulls the stern back like a weathervane tail. <i>Thruster</i> (amber arrow, dashed at its limit): N* = −k<sub>p</sub> ψ − k<sub>d</sub> r*, a spring (k<sub>p</sub>) and a damper (k<sub>d</sub>) on the heading; amber line in the time trace, dotted = limit. "Swing dying out": still swinging at the end, but decaying (checked over 300 more t*). Tug range, thrust limits and stern positions are PLACEHOLDERs (no published values found).</li>
         <li><b>Phase plane.</b> Spirals into a dot: the ship settles. Winds onto a closed loop: a limit cycle (fishtailing). A 2-D view of a 4-D motion, so the path may cross itself.</li>
         <li><b>Eigenvalues.</b> A small disturbance grows like e<sup>λ t*</sup>: Re λ is the growth rate, Im λ = ω the swing frequency. Any λ right of the line (the RHP) makes that rest position unstable. A real λ crossing 0 (▲) is a <b>pitchfork</b>: new rest positions. A complex pair crossing at ±ω (●) is a <b>Hopf</b>: fishtailing. Wind tab: two real λ meet at 0 at the fold (◇). Each rest position also has one fast λ (Re λ &lt; −1 U/L, dies out within about one t*), listed in the table only. Grey dots: the other slider values.</li>
         <li><b>Time trace.</b> Top: γ (blue), ψ (green). Bottom: hawser force F<sub>H</sub>/F<sub>H0</sub> (violet; 1 = trailing straight with no wind or control).</li>
@@ -668,7 +668,7 @@ input.scrub::-moz-range-thumb { background: var(--ink); width: 6px; height: 16px
     ctx.fillStyle = C.ink; ctx.fill();
     const [s1x, s1y] = P(ps.O[0] - 0.42 * ps.ex[0], ps.O[1] - 0.42 * ps.ex[1]), [s2x, s2y] = P(ps.O[0] + 0.38 * ps.ex[0], ps.O[1] + 0.38 * ps.ex[1]);
     ctx.strokeStyle = C.paper; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s1x, s1y); ctx.lineTo(s2x, s2y); ctx.stroke();
-    // control force at the stern (D31): the tug's line pulling downstream (-X), or the thruster's sideways push
+    // control force at the stern: the tug's line pulling downstream (-X), or the thruster's sideways push
     const stern = [ps.O[0] - 0.5 * ps.ex[0], ps.O[1] - 0.5 * ps.ex[1]];
     const arrow = (from, to, color, dashed) => {
       const [x0, y0] = P(from[0], from[1]), [x1, y1] = P(to[0], to[1]), a = Math.atan2(y1 - y0, x1 - x0);

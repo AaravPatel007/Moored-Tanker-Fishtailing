@@ -6,7 +6,7 @@ Sign convention (Simos 2001 thesis, used everywhere in this package):
     F_X, F_Y = force on the hull [N]; N = yaw moment about midship [N m], positive turns the bow to port.
     Angle of attack alpha: 180 deg = current from dead ahead, 90 deg = current hitting the starboard side.
 
-Equation numbers are those of the Simos (2001) thesis; summary in notes/02_hydrodynamic_model.md.
+Equation numbers are those of the Simos (2001) thesis.
 The Munk moment is already inside C6C (eq. 3.29), so it is never added a second time.
 """
 
@@ -78,7 +78,7 @@ def static_forces(u, v, hull, fluid, C0):
 def sectional_drag(x_L, hull):
     """Sideways drag coefficient C_D of the hull slice at x/L (-0.5 = stern, +0.5 = bow).
 
-    Our simplification (decision D6): a straight line, chosen so that it matches the two measured numbers exactly:
+    Our simplification: a straight line, chosen so that it matches the two measured numbers exactly:
         integral of C_D d(x/L)          = C_Y               (total sideways drag)
         integral of C_D (x/L) d(x/L)    = -(l_p/L) C_Y      (it acts l_p AFT of midship)
     """
@@ -122,7 +122,7 @@ def yaw_rate_terms(u, v, r, hull, fluid):
     the static forces above (thesis p. 126).
     """
     rho, L, T, B = fluid.rho, hull.L, hull.T, hull.B
-    lpCY = hull.lp_L * hull.C_Y  # (4.37) prints "l_p C_Y"; the units only work if l_p means l_p/L (open issue 6)
+    lpCY = hull.lp_L * hull.C_Y  # (4.37) prints "l_p C_Y"; the units only work if l_p means l_p/L (our reading)
 
     I0 = drag_integral(0, v, r, hull)
     I1 = drag_integral(1, v, r, hull)
@@ -131,8 +131,8 @@ def yaw_rate_terms(u, v, r, hull, fluid):
     I3_turn_only = drag_integral(3, 0.0, r, hull)  # I3(0, r): the same hull turning on the spot
 
     # Surge, eq. (4.19), from wing theory. alpha_a = effective angle of attack of the hull seen as a wing.
-    # Simos wants cos(alpha_a) to have the sign of u (p. 119), so alpha_a is the two-argument angle atan2(rL/2 - v, u)
-    # (decision D12). For the moored ship u > 0 and this is the same as his formula.
+    # Simos wants cos(alpha_a) to have the sign of u (p. 119), so alpha_a is the two-argument angle atan2(rL/2 - v, u).
+    # For the moored ship u > 0 and this is the same as his formula.
     size = np.hypot(u, r * L / 2 - v)
     cos_alpha_a = u / size if size > 0 else 0.0
     X = -0.25 * rho * np.pi * T**2 * L * v * r - (1 / 16) * rho * np.pi * T**2 * L**2 * cos_alpha_a * r**2

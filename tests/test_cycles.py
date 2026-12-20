@@ -1,4 +1,4 @@
-"""Step 6 checks: limit cycles, shooting and Floquet multipliers (fishtail/cycles.py). Each takes a few seconds."""
+"""Checks: limit cycles, shooting and Floquet multipliers (fishtail/cycles.py). Each takes a few seconds."""
 
 from dataclasses import replace
 

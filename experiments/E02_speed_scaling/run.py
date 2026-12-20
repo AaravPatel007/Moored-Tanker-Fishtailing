@@ -1,12 +1,12 @@
 """E02 - Does the current speed change what the moored ship does?
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E02_speed_scaling.run
+    python -m experiments.E02_speed_scaling.run
 
 Writes figures to figures/E02_speed_scaling/ and numbers to data/E02_speed_scaling/summary.json.
 Sign convention (Simos 2001): psi > 0 = bow turned to port, gamma > 0 = ship swung to port. t* = U t / L.
 
-Idea (notes/01_why_current_speed_matters.md): every force grows like U^2, so a faster current replays the same motion
+Idea: every force grows like U^2, so a faster current replays the same motion
 faster - unless the friction coefficient C_F changes, and it does change with the Reynolds number U L / nu.
 """
 

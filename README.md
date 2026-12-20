@@ -15,9 +15,8 @@ A tanker moored to a buoy by a single hawser in a steady current either trails s
 published model of Simos (2001) for the Vidal de Negreiros VLCC and explains the results with the tools of
 Strogatz, *Nonlinear Dynamics and Chaos*. No new results are claimed.
 
+- **Report (PDF):** [report/report.pdf](report/report.pdf)
 - Experiments and results: [experiments/README.md](experiments/README.md)
-- Equations and method: [notes/03_mathematics_explained.md](notes/03_mathematics_explained.md)
-- Modelling decisions: [notes/00_decision_log.md](notes/00_decision_log.md) · References: [notes/sources.md](notes/sources.md)
 
 ## Conventions
 

@@ -1,12 +1,12 @@
 # E04 — When does the ship start to fishtail? (Hopf bifurcation)
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E04_hopf.run` (about 1 minute)
+**Run:** `python -m experiments.E04_hopf.run` (about 1 minute)
 **Code:** `fishtail/model_rigid.py` (`linear_jacobian_star`), `fishtail/continuation.py` (`hopf_C_F`, `hopf_frequency`)
 **Checks:** `tests/test_continuation.py::test_hopf_point_is_a_complex_pair_crossing`, `…matches_time_domain`
 **Output:** `figures/E04_hopf/fig01…fig06` (PNG), `data/E04_hopf/summary.json`
 
 ## Question
-As the friction falls (= faster current, D1), when does the straight position stop damping out a swing, and what
+As the friction falls (= faster current), when does the straight position stop damping out a swing, and what
 does the ship do then?
 
 ## What is varied
@@ -57,5 +57,5 @@ Figures:
    velocity of the hull. Done that way, the Hopf boundary is 3–6 times too high (E06 fig01c). With the full
    linearisation (sympy, `derivations/rigid_hawser_results.md`) we reproduce his Fig. 5.3, so the omission is only in
    the printed text, not in his computation.
-2. F_H < 0 at C_F = 0.4 × Hopf (L_H/L = 0.5): flagged as decision D10 asks. Simos's experiments used rigid bars that can
+2. F_H < 0 at C_F = 0.4 × Hopf (L_H/L = 0.5): flagged. Simos's experiments used rigid bars that can
    push (p. 222), so the comparison with him is still fair.

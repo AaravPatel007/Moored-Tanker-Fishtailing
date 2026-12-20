@@ -1,4 +1,4 @@
-"""Step 7 checks: the stretchy, slack-able hawser model (fishtail/model_elastic.py)."""
+"""Checks: the stretchy, slack-able hawser model (fishtail/model_elastic.py)."""
 
 from dataclasses import replace
 
@@ -33,7 +33,7 @@ def test_slack_rope_carries_no_force():
 
 
 def test_stiff_rope_gives_rigid_eigenvalues():
-    """Step 7 check from the brief: a very stiff rope behaves like the rigid hawser."""
+    """Check: a very stiff rope behaves like the rigid hawser."""
     stiff = replace(S, rope_a=S.rope_a * 1000)
     eig = me.eigenvalues_star(stiff)
     pair = min((e for e in eig if e.imag > 1e-6), key=lambda e: e.imag)

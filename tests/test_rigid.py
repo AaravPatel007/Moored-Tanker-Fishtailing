@@ -1,4 +1,4 @@
-"""Step 3 checks: the rigid-hawser model (fishtail/model_rigid.py) against its sympy derivation and basic physics."""
+"""Checks: the rigid-hawser model (fishtail/model_rigid.py) against its sympy derivation and basic physics."""
 
 from dataclasses import replace
 
@@ -57,7 +57,7 @@ def test_trailing_straight_is_an_equilibrium(s):
 
 @pytest.mark.parametrize("s", SETUPS)
 def test_jacobian_finite_difference_matches_exact(s):
-    """Step 3 check from the brief: the finite-difference Jacobian equals the exact (sympy) linearisation."""
+    """Check: the finite-difference Jacobian equals the exact (sympy) linearisation."""
     J_fd = mr.jacobian_star(np.zeros(4), s)
     J_exact = mr.linear_jacobian_star(s)
     assert np.allclose(J_fd, J_exact, rtol=1e-4, atol=1e-5 * np.abs(J_exact).max())
@@ -65,7 +65,7 @@ def test_jacobian_finite_difference_matches_exact(s):
 
 @pytest.mark.parametrize("s", SETUPS)
 def test_current_speed_drops_out_at_fixed_friction(s):
-    """Decision D1: with C_F held fixed, the equations in t* = U t / L are the same for every current speed."""
+    """With C_F held fixed, the equations in t* = U t / L are the same for every current speed."""
     x = np.array([0.4, -0.2, 0.05, 0.03])
     reference = mr.rhs_star(0, x, s)
     for U in [0.2, 0.7, 2.5]:

@@ -4,7 +4,7 @@ Sign convention (Simos 2001 thesis, used everywhere in this package):
     x forward, y to PORT, z up, origin at MIDSHIP; angle of attack alpha = 180 deg means current from dead ahead;
     heading psi = pi - alpha. Velocities u, v are relative to the water.
 
-Sources are numbered as in notes/sources.md. R2 = Simos (2001) PhD thesis; "p." = printed page number.
+Sources: R2 = Simos (2001) PhD thesis, R11 = Huang et al. (2026), R15 = ITTC (2011); "p." = printed page number.
 "PLACEHOLDER" marks a number that has no citable source yet.
 All values are SI units: m, kg, s, N.
 """
@@ -20,8 +20,8 @@ class Fluid:
     nu: float  # kinematic viscosity [m^2/s]
 
 
-# Source R15: ITTC (2011) procedure 7.5-02-01-03, values at 15 degC (decision D27).
-# Sea water: Table 3 gives rho = 1026.02, nu = 1.1892e-6. rho = 1025 is the usual design value (student's choice, -0.1 %).
+# Source R15: ITTC (2011) procedure 7.5-02-01-03, values at 15 degC.
+# Sea water: Table 3 gives rho = 1026.02, nu = 1.1892e-6. rho = 1025 is the usual design value (-0.1 %).
 # Fresh water: Table 1 gives rho = 999.10, nu = 1.1386e-6 (rounded here).
 SEA_WATER = Fluid(rho=1025.0, nu=1.19e-6)  # about 15 degC, full scale
 FRESH_WATER = Fluid(rho=1000.0, nu=1.14e-6)  # about 15 degC, towing tank (model tests)
@@ -55,7 +55,7 @@ class Hull:
 
         Annex A does not say about which point I_z is measured. sqrt(I_z / M) = 80 m = 0.25 L, the usual
         rule-of-thumb radius of gyration about the CG, so we take I_z about the CG and move it to midship with the
-        parallel-axis rule: I_Zo = I_z + M x_CG^2 (decision D13; changes I by about 1.5 %).
+        parallel-axis rule: I_Zo = I_z + M x_CG^2 (changes I by about 1.5 %).
         """
         return self.I_z + self.M * self.x_CG**2
 
@@ -158,7 +158,7 @@ SIMOS_FIG517 = {
     "C_F_min": 0.0223, "C_F_max": 0.0247,
 }
 
-# --- Stretchy hawser (step 7) ---------------------------------------------------------------------------------------
+# --- Stretchy hawser (E07) ------------------------------------------------------------------------------------------
 # R11 = Huang et al. (2026), J. Mar. Sci. Eng. 14, 770, Fig. 3 ("prototype" curve) and Table 4: a real SPM nylon
 # hawser, length 70 m, diameter 144 mm, breaking load 650 t, used for a 220 m tanker. Points READ BY EYE by us at the
 # marked points of the printed figure, +-0.2 m and +-10 kN. Elongation [m] -> tension [kN].
@@ -172,8 +172,8 @@ HUANG_HAWSER = {
 # eq. (5.4), fitted by him (Annex C) to the Table 5-2 tests. Not used in our model; only in E03 to show its effect.
 TABLE_5_3_KW = {"U_model": [0.20, 0.40, 0.50, 0.60], "k_w": [0.0, 0.77, 0.82, 1.03]}
 
-# --- Control (step 8, decision D31) ------------------------------------------------------------------------------------
-# PLACEHOLDER: no cited values yet (open issue: find a cited tug pull / stern-thruster thrust for a VLCC-class tanker,
+# --- Control (E08) -----------------------------------------------------------------------------------------------------
+# PLACEHOLDER: no cited values yet (still to find: a cited tug pull / stern-thruster thrust for a VLCC-class tanker,
 # and an OCIMF source for hold-back tugs at SPMs). All are given as fractions so they can be changed in one place.
 X_T_L = -0.5  # where the stern thruster pushes, forward of midship as a fraction of L [-]: the stern.  PLACEHOLDER
 X_TUG_L = -0.5  # where the hold-back tug's line is made fast: the stern [-].                           PLACEHOLDER

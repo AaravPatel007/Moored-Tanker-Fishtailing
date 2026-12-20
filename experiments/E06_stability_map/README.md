@@ -1,6 +1,6 @@
 # E06 — Where in the design space is the moored ship safe? (stability maps, main result)
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E06_stability_map.run` (about 3 minutes)
+**Run:** `python -m experiments.E06_stability_map.run` (about 3 minutes)
 **Code:** `fishtail/continuation.py`, `fishtail/model_rigid.py`
 **Checks:** `tests/test_continuation.py::test_hopf_curve_matches_simos_fig_5_3`; fig05 is the step-5 check
 **Output:** `figures/E06_stability_map/fig01…fig05` (PNG), `data/E06_stability_map/summary.json`
@@ -25,7 +25,7 @@ Simos Fig. 5.3: stable above a Hopf curve in the (L_H/L, C_F) plane. A pitchfork
 | Eq. B.13 as printed (no lift from sideways velocity) | boundary 3–6 times too high: not what Simos computed | fig01c |
 | Where tests and ship sit (cf. Simos Fig. 5.4) | 40 %: model at 0.2 m/s stable for every hawser length; real ship (C_F ≈ 0.015) unstable for L_H/L > 0.05 | fig02 |
 | Regime maps | see below | fig03, fig04 |
-| Time-domain check (step 5) | **12 of 12** simulations end in the regime the map predicts | fig05 |
+| Time-domain check | **12 of 12** simulations end in the regime the map predicts | fig05 |
 
 Fraction of the (x_A/L 0–0.6, L_H/L 0.05–1.5) plane in each regime (fig03):
 
@@ -60,13 +60,13 @@ Figures:
   the bow is stable again. This fits Simos's footnote (p. 192) that x_A/L = 0.5 gave only a weak instability for 40 %,
   which is why he tested at 0.4.
 - **Cross-flow coefficients do not move the boundaries.** In the linearisation C_Y and l_p appear only at second order,
-  so the Hopf curve is exactly independent of the shape of C_D(x) (our straight-line simplification, D6). They only
-  affect the size of the swing (E05). This answers part of open issue 16.
+  so the Hopf curve is exactly independent of the shape of C_D(x) (our straight-line simplification). They only
+  affect the size of the swing (E05).
 
 ## Things that look odd (flagged)
-1. **40 % boundary 5.6 % above Simos's.** Not from the I_z reference point (D13; changing it moves the curve by
+1. **40 % boundary 5.6 % above Simos's.** Not from the I_z reference point (changing it moves the curve by
    < 0.3 %). A 3 % change in the draft T would remove the difference, so it is within the uncertainty of the hull
-   data and of how the lift slopes are normalised. Cause unknown. New open issue 18.
+   data and of how the lift slopes are normalised. Cause unknown.
 2. The narrow vertical strips of "fishtails" at x_A/L < 0.08 (fig03a, b) are where the angled position itself loses
    stability by a Hopf bifurcation (E03 fig03): the ship would swing about an angled position. Not studied further.
 3. The regions are computed from eigenvalues on a 61 × 59 grid, so their edges are blocky; the black Hopf curve is

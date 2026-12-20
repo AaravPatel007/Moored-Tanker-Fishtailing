@@ -50,7 +50,7 @@ def equilibrium_state(psi, s):
     """Full state (gamma, psi, 0, 0) of the equilibrium with heading psi, with the hawser in tension.
 
     (With compression allowed there is a second solution, the ship upstream of the buoy, pushed by the bar;
-    we do not follow it - it is not what a moored ship does.)  Includes the wind if s.C_W > 0 (D28).
+    we do not follow it - it is not what a moored ship does.)  Includes the wind if s.C_W > 0.
     """
     X, Y, _ = hydro.static_forces(s.U * np.cos(psi), -s.U * np.sin(psi), s.hull, s.fluid, s.C_F)
     if s.C_W != 0.0:
@@ -72,7 +72,7 @@ def all_equilibria(s, include_reversed=False):
     if s.C_W != 0.0 or control.is_on(s):
         if not wind_is_symmetric(s):
             return wind_equilibria(s)
-        # Tug or head-on wind and/or thruster (D31): still mirror-symmetric, so straight + angled pairs (+psi, -psi)
+        # Tug or head-on wind and/or thruster: still mirror-symmetric, so straight + angled pairs (+psi, -psi)
         states = [np.zeros(4)]
         for st in wind_equilibria(s):
             if st[1] > 1e-9:
@@ -100,7 +100,7 @@ def wind_side_coefficient(psi, s):
 
 
 def moment_about_attachment_wind(psi, s):
-    """Water + wind (+ stern thruster, D31) moment about the attachment point, coefficient form (> 0 turns the bow
+    """Water + wind (+ stern thruster) moment about the attachment point, coefficient form (> 0 turns the bow
     to port)."""
     alpha = np.pi - psi
     Yw = wind_side_coefficient(psi, s)

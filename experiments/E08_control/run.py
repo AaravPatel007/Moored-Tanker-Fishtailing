@@ -1,15 +1,15 @@
 """E08 - Can we stop the fishtailing? (a) a hold-back tug at the stern, (b) the tanker's own stern thruster with
-PD heading control and a thrust limit. Decision D31.
+PD heading control and a thrust limit.
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E08_control.run
+    python -m experiments.E08_control.run
 
 Base case: rigid hawser, Vidal de Negreiros 100 %, bow attachment x_A/L = 0.5, L_H/L = 0.5, C_F = 0.03 (the
 Fishtailing demo default; like a 1:90 tank model at 0.17 m/s): without control it fishtails.
   Tug   : a steady pull F_tug downstream at the stern (the wind force with beta_W = 0, x_W = stern).
   Thruster: side force at the stern, N_c* = -k_p psi - k_d r*, clipped at thrust_limit * F_H0 (fishtail/control.py).
-All thrust limits, tug pulls and the stern positions are PLACEHOLDERs (no cited values yet, D31).
-"Optimal" (agreed with the student): the gains with the smallest thrust needed that still give a decay rate
+All thrust limits, tug pulls and the stern positions are PLACEHOLDERs (no cited values yet).
+"Optimal": the gains with the smallest thrust needed that still give a decay rate
 sigma = -max Re(lambda) >= SIGMA_MIN. Thrust needed = peak |Y_T| / F_H0 when the controller is switched on during
 the full uncontrolled fishtail (worst of 4 phases of the swing), measured without a limit.
 Writes figures to figures/E08_control/ and numbers to data/E08_control/summary.json.

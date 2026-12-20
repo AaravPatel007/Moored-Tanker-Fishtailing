@@ -1,4 +1,4 @@
-"""Wind checks (decision D28, experiment E10): a steady wind force of fixed size and direction on the rigid model."""
+"""Wind checks (experiment E10): a steady wind force of fixed size and direction on the rigid model."""
 
 from dataclasses import replace
 
@@ -114,6 +114,6 @@ def test_force_curve_points_are_rest_positions(beta_deg):
 
 def test_linear_matrices_refuse_sideways_wind():
     """Wind with a sideways part has no straight equilibrium, so there is no linearisation about it. (Head-on wind
-    and the hold-back tug, sin beta_W = 0, are covered since step 8: tests/test_control.py.)"""
+    and the hold-back tug, sin beta_W = 0, are covered in tests/test_control.py.)"""
     with pytest.raises(ValueError):
         mr.linear_matrices(replace(S0, C_W=0.01, beta_W=np.radians(90.0)))

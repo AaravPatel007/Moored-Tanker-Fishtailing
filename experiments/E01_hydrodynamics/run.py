@@ -1,7 +1,7 @@
 """E01 - Do our water forces match the published model, and is the bare hull unstable in yaw?
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E01_hydrodynamics.run
+    python -m experiments.E01_hydrodynamics.run
 
 Writes figures to figures/E01_hydrodynamics/ and key numbers to data/E01_hydrodynamics/summary.json.
 Sign convention (Simos 2001): x forward, y to port, alpha = 180 deg = current from dead ahead, psi = pi - alpha,
@@ -230,7 +230,7 @@ def fig04_turret_position(summary):
 
 
 def fig05_sectional_drag(summary):
-    """Our straight-line sideways drag distribution C_D(x) (decision D6)."""
+    """Our straight-line sideways drag distribution C_D(x)."""
     x = np.linspace(-0.5, 0.5, 201)
     fig, ax = plt.subplots(figsize=(7.0, 4.2))
     for color, (hull, label) in zip(COLORS, LOADS):

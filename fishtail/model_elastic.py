@@ -1,4 +1,4 @@
-"""Ship on a STRETCHY hawser that can go slack: 6 states (step 7).
+"""Ship on a STRETCHY hawser that can go slack: 6 states (experiment E07).
 
 Sign convention (Simos 2001 thesis, used everywhere in this package):
     body axes at MIDSHIP, x forward, y to PORT; u, v = hull velocity RELATIVE TO THE WATER; r = yaw rate.

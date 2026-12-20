@@ -1,13 +1,12 @@
 # E02 — Does the current speed change what the moored ship does?
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E02_speed_scaling.run` (about 20 s)
+**Run:** `python -m experiments.E02_speed_scaling.run` (about 20 s)
 **Code:** `fishtail/model_rigid.py` (`rhs` in seconds, `rhs_star` in t*), `fishtail/hydro.py` (`friction_coefficient`)
 **Checks:** `tests/test_rigid.py::test_current_speed_drops_out_at_fixed_friction`
 **Output:** `figures/E02_speed_scaling/fig01…fig03` (PNG), `data/E02_speed_scaling/summary.json`
 
 ## Question
-Does a faster current make the ship behave differently, or just faster? (Decision D1,
-`notes/01_why_current_speed_matters.md`.)
+Does a faster current make the ship behave differently, or just faster?
 
 ## What is varied
 Current speed U, first with the friction coefficient C_F held fixed, then with C_F taken from the ITTC friction line

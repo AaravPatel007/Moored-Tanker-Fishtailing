@@ -1,17 +1,17 @@
 # E10 — What does a steady wind do to the pitchfork? (imperfect pitchfork, Strogatz §3.6)
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E10_wind.run` (about 1 minute)
+**Run:** `python -m experiments.E10_wind.run` (about 1 minute)
 **Code:** wind force in `fishtail/model_rigid.py` (`wind_forces`); rest positions with wind in
 `fishtail/continuation.py` (`wind_equilibria`, `attachment_for_heading`, `wind_branches`)
 **Checks:** `tests/test_wind.py` (17 checks)
-**Output:** `figures/E10_wind/fig01…fig08` (PNG), `data/E10_wind/summary.json`. Demo: the **Wind** tab (D4).
+**Output:** `figures/E10_wind/fig01…fig08` (PNG), `data/E10_wind/summary.json`. Demo: the **Wind** tab.
 
 ## Question
 Without wind the ship is mirror-symmetric: when the attachment point is aft of x_Tcr/L = 0.359 it can rest equally
 well to port or to starboard (pitchfork, E03). Wind from one side breaks that symmetry. What happens to the pitchfork,
 and does the ship's history (which side it was on) matter?
 
-## The wind model (decision D28, proposed)
+## The wind model
 A steady force of fixed size and fixed direction (it does not turn with the ship), acting at midship.
 - **Size:** given as a fraction of the hawser tension when the ship trails straight without wind, F_w / F_H0.
   In the code: C_W = F_w / (½ ρ U² L T), so F_w / F_H0 = C_W / C_F.
@@ -69,5 +69,5 @@ bifurcation diagram, folds included, is drawn from a formula, without searching 
    x_W = −0.3 L: same picture, slightly stronger effect. Only an x_W ahead of the hawser point would change the story.
 3. **Wind force is given relative to F_H0, which contains C_F.** The rest headings depend only on C_W. At full-scale
    friction (C_F ≈ 0.015) the same C_W is about 3 × more F_H0, so the real ship needs a smaller wind to cross over.
-4. The wind is steady (no gusts). Gusts would be forcing, i.e. the cut step 9.
+4. The wind is steady (no gusts). Gusts would be forcing (not studied).
 5. fig08: we only followed the Hopf point of the single rest position at the bow attachment, for three directions.

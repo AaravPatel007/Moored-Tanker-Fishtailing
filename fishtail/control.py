@@ -1,4 +1,4 @@
-"""Heading control of the moored tanker with its own stern thruster (step 8, experiment E08, decision D31).
+"""Heading control of the moored tanker with its own stern thruster (experiment E08).
 
 Sign convention (Simos 2001, as in the whole package): body axes at midship, x forward, y to PORT;
 psi > 0 = bow turned to port; r = psi_dot > 0 = turning to port; a yaw moment N > 0 turns the bow to port.

@@ -1,4 +1,4 @@
-"""Step 1 check: the Python environment has what the project needs, and the package imports."""
+"""Check: the Python environment has what the project needs, and the package imports."""
 
 
 def test_scientific_stack_imports():

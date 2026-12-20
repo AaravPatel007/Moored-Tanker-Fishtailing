@@ -1,6 +1,6 @@
 # E05 — How big is the fishtailing swing, and is the Hopf bifurcation super- or subcritical?
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E05_limit_cycles.run` (about 8 minutes)
+**Run:** `python -m experiments.E05_limit_cycles.run` (about 8 minutes)
 **Code:** `fishtail/cycles.py` (simulate-until-settled, shooting, Floquet multipliers)
 **Checks:** `tests/test_cycles.py`
 **Output:** `figures/E05_limit_cycles/fig01…fig06` (PNG), `data/E05_limit_cycles/summary.json`
@@ -61,9 +61,8 @@ Figures:
    creeping after 2000 t*). `measure_cycle` now falls back to the shooting method there, which finds the cycle
    directly (and checks that it is stable).
 2. **The rigid bar has to push** (F_H < 0) at low friction (fig01c, below C_F ≈ 0.017 at L_H/L = 0.5). A real rope
-   would go slack; open issue 19 → step 7.
-3. The amplitude law relies on the cross-flow model, the least certain part of the hydrodynamics at small angles
-   (open issue 21).
+   would go slack; that is why E07 uses a stretchy rope.
+3. The amplitude law relies on the cross-flow model, the least certain part of the hydrodynamics at small angles.
 4. **Short hawsers (L_H/L = 0.19, 0.36): the tank tests swing less than both models** (fig05). Simos saw the same
    and explains it by the tests being close to the stability boundary, where the swing had not finished growing in
    the 3–4 cycles the tank length allowed (p. 209). Our model agrees with his theory there, not with the tests.

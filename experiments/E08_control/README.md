@@ -1,25 +1,25 @@
 # E08 — Can we stop the fishtailing? Hold-back tug and stern-thruster PD control
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E08_control.run` (about 20 minutes)
+**Run:** `python -m experiments.E08_control.run` (about 20 minutes)
 **Code:** `fishtail/control.py` (PD law, clip), thruster and tug terms in `fishtail/model_rigid.py` (equations of
 motion and `linear_matrices`), rest positions in `fishtail/continuation.py`
 **Checks:** `tests/test_control.py` (9 checks)
 **Output:** `figures/E08_control/fig01…fig09` (PNG), `data/E08_control/summary.json`. Demo: the **Tug** and
-**Thruster** tabs (D5).
+**Thruster** tabs.
 
 ## Question
 Without control the base case (rigid hawser, bow attachment x_A/L = 0.5, L_H/L = 0.5, C_F = 0.03, like a 1:90 tank
 model at 0.17 m/s) fishtails: γ swings ±33°, ψ ±11°, period 10.7 t*. Can (a) a hold-back tug or (b) the tanker's own
-stern thruster stop it, and what does a thrust limit change? Decision D31 (choices agreed with the student).
+stern thruster stop it, and what does a thrust limit change?
 
 ## The two options
-- **Hold-back tug:** a steady pull F_tug downstream at the stern (real SPM/FPSO practice to keep the hawser taut;
-  secondary sources, see D31). Code: the wind force with β_W = 0 at x_W = stern. Not feedback, but its sideways part
+- **Hold-back tug:** a steady pull F_tug downstream at the stern (real SPM/FPSO practice to keep the hawser taut).
+  Code: the wind force with β_W = 0 at x_W = stern. Not feedback, but its sideways part
   grows with ψ by geometry (a weathervane tail) and it adds to the hawser tension.
 - **Stern thruster:** side force at x_T/L = −0.5, PD law N_c* = −k_p ψ − k_d r* (units ½ρU²L²T), clipped at
   thrust_limit × F_H0. Least-thrust gains ★: smallest peak |Y_T| (switched on during the full fishtail, worst of 4
-  phases, no limit) with decay rate σ = −max Re λ ≥ σ_min = 0.05 U/L (PROPOSED; a small swing halves in 14 t*).
-- All forces given as fractions of F_H0 (PLACEHOLDER sizes; open issue 25). Real-ship numbers: fig09 only, at the
+  phases, no limit) with decay rate σ = −max Re λ ≥ σ_min = 0.05 U/L (our choice; a small swing halves in 14 t*).
+- All forces given as fractions of F_H0 (PLACEHOLDER sizes: no published values found). Real-ship numbers: fig09 only, at the
   real ship's own friction.
 
 ## What we got
@@ -44,6 +44,6 @@ stern thruster stop it, and what does a thrust limit change? Decision D31 (choic
 - The −0.22 eigenvalue shows that what you measure limits what you can control: the heading does not see the drift.
 
 ## Caveats
-- PLACEHOLDER sizes for the thrust limit, tug pull and positions (D31, open issue 25); σ_min to be agreed.
+- PLACEHOLDER sizes for the thrust limit, tug pull and positions (no published values found); σ_min = 0.05 is our choice.
 - The tug line is assumed exactly downstream; a real tug pulls at an angle and moves.
 - Real thrusters lose effect when the ship moves through the water (not modelled).

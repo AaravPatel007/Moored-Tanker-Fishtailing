@@ -1,7 +1,7 @@
 """E07 - What changes with a real, stretchy hawser that can go slack?
 
 Run from the project root (a few minutes):
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E07_elastic_hawser.run
+    python -m experiments.E07_elastic_hawser.run
 
 Rope law fitted to a real SPM nylon hawser (Huang et al. 2026, Fig. 3): tension = a * strain^n.
 Ship: Vidal de Negreiros 100 %, full scale, rope at the bow (x_A/L = 0.5), unstretched length L_H/L = 0.5 (160 m).
@@ -75,7 +75,7 @@ def fig01_rope_law(summary):
 
 
 def fig02_stiff_limit(summary):
-    """Check from the brief: a very stiff rope must behave like the rigid hawser."""
+    """Check: a very stiff rope must behave like the rigid hawser."""
     s = me.Elastic(HULL, 0.5, 0.5, 0.03, U=1.0)
     factors = np.geomspace(0.03, 3000, 30)
     pairs = [fishtail_pair(replace(s, rope_a=s.rope_a * f)) for f in factors]

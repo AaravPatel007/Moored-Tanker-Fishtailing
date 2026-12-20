@@ -1,11 +1,11 @@
-"""Limit cycles (fishtailing) of the rigid-hawser system (step 6).
+"""Limit cycles (fishtailing) of the rigid-hawser system (experiment E05).
 
 Sign convention (Simos 2001): psi > 0 = bow turned to port; gamma > 0 = ship swung to port. Time t* = U t / L.
 
 Three tools, from simple to less simple:
   1. measure_cycle(): just simulate until the swing stops changing, then measure amplitude and period.
      This is what a towing-tank test does. It only finds STABLE cycles.
-  2. shoot(): the shooting method (Strogatz glossary in notes/glossary.md). Guess a point on the cycle and the period,
+  2. shoot(): the shooting method. Guess a point on the cycle and the period,
      simulate one period, and correct the guess with Newton's method until the orbit closes on itself.
      Also finds UNSTABLE cycles if the guess is close.
   3. floquet_multipliers(): how a small kick to the cycle grows or shrinks after one period. One multiplier is always

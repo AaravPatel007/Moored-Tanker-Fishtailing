@@ -1,4 +1,4 @@
-"""Step 2 checks: the water-force model (fishtail/hydro.py) and the bare-hull yaw check (fishtail/model_pinned.py)."""
+"""Checks: the water-force model (fishtail/hydro.py) and the bare-hull yaw check (fishtail/model_pinned.py)."""
 
 from dataclasses import replace
 
@@ -187,7 +187,7 @@ def test_friction_full_scale_matches_thesis():
 
 def test_friction_model_scale_matches_table_5_1_slowest_speed():
     """1:90 model at 0.2 m/s: Table 5-1 values within 5 % (the water temperature of the tests is not known).
-    The faster rows of Table 5-1 do NOT match k = 0.39; see notes/open_issues.md."""
+    The faster rows of Table 5-1 do NOT match k = 0.39; see experiments/E01_hydrodynamics/README.md."""
     for key, hull in [("100", VIDAL_100), ("40", VIDAL_40)]:
         model = froude_scaled(hull, FRESH_WATER.rho / SEA_WATER.rho)
         cf = hydro.friction_coefficient(TABLE_5_1_U_MODEL[0], model, FRESH_WATER)
@@ -212,5 +212,5 @@ def test_froude_scaling_keeps_pure_numbers():
 
 @pytest.mark.parametrize("hull", HULLS)
 def test_radius_of_gyration_is_quarter_length(hull):
-    """Why we read Annex A's I_z as 'about the CG' (decision D13): sqrt(I_z/M) = 0.25 L."""
+    """Why we read Annex A's I_z as 'about the CG': sqrt(I_z/M) = 0.25 L."""
     assert np.sqrt(hull.I_z / hull.M) / hull.L == pytest.approx(0.25, abs=0.002)

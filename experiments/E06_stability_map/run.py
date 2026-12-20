@@ -1,7 +1,7 @@
 """E06 - Where in the design space is the moored ship safe? (two-parameter stability maps; main result)
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E06_stability_map.run
+    python -m experiments.E06_stability_map.run
 
 Maps in the planes (L_H/L, C_F), (x_A/L, L_H/L) and (x_A/L, C_F); validation against Simos (2001) Fig. 5.3.
 Writes figures to figures/E06_stability_map/ and numbers to data/E06_stability_map/summary.json.
@@ -227,7 +227,7 @@ def outcome_of_run(hull, x_A_L, L_H_L, C_F):
 
 
 def fig05_time_domain_check(summary):
-    """Step 5 check from the brief: a handful of simulations placed in each region of the map agree with it."""
+    """Check: a handful of simulations placed in each region of the map agree with it."""
     hull, label = LOADS["100"]
     C_F = 0.035
     xs = np.linspace(0.0, 0.6, 61)

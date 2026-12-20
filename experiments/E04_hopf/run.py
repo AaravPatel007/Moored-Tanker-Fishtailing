@@ -1,9 +1,9 @@
 """E04 - When does the ship start to fishtail? (Hopf bifurcation of the trailing-straight position)
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E04_hopf.run
+    python -m experiments.E04_hopf.run
 
-Knob: friction coefficient C_F (stands for current speed, decision D1); also the hawser length L_H/L.
+Knob: friction coefficient C_F (stands for current speed); also the hawser length L_H/L.
 Vidal de Negreiros 100 %, rigid hawser attached at the bow (x_A/L = 0.5, as in Simos's tests).
 Writes figures to figures/E04_hopf/ and numbers to data/E04_hopf/summary.json.
 Sign convention (Simos 2001): psi > 0 = bow turned to port, gamma > 0 = ship swung to port. Time t* = U t / L.

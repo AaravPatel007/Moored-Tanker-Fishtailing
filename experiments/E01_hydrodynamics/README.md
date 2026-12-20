@@ -1,6 +1,6 @@
 # E01 — Water forces on the hull, and the bare-hull yaw check
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E01_hydrodynamics.run` (about 10 s)
+**Run:** `python -m experiments.E01_hydrodynamics.run` (about 10 s)
 **Code:** `fishtail/hydro.py` (forces), `fishtail/model_pinned.py` (pinned hull), `fishtail/params.py` (numbers)
 **Checks:** `tests/test_hydro.py` (21 checks, 59 cases with the parameter variations; all pass)
 **Output:** `figures/E01_hydrodynamics/fig01…fig08` (PNG), `data/E01_hydrodynamics/summary.json`
@@ -59,17 +59,16 @@ Figures:
 - **Turning resists turning.** Ship facing the current, a yaw rate always produces a moment against it (fig06b):
   yaw damping, dN'/dr* ≈ −0.05 for small r*. It is mostly the wing (lift) term at fishtailing yaw rates.
 - **Speed enters through friction only.** fig08: the model's C_F is 3× the full-scale value at the same Froude speed.
-  This is why model tests are more stable than real ships (see `notes/01_why_current_speed_matters.md`).
+  This is why model tests are more stable than real ships.
 
 ## Things that look odd (flagged)
 1. **Yaw moment in the yaw-rotating check is 1.5–2 N m too negative near beam-on** (ψ ≈ 60–110°, 250–300°), and
    fine at head-on and stern-on. That pattern fits the `v·r` cross-flow term, which depends on the *shape* of C_D(x):
    our straight line puts more drag near the ends than Simos's curve (his goes to zero at bow and stern, Fig. 4.4).
-   This term is small at the small angles of fishtailing. It will be tested by the planned D6 comparison run.
+   This term is small at the small angles of fishtailing.
 2. **Table 5-1 is not self-consistent.** Its C_F values at 0.4–0.6 m/s lie on the k = 0.25 friction line, not k = 0.39
    as its caption says; only the 0.2 m/s row matches k = 0.39 (fig08). The full-scale 0.015 (p. 195) matches
    k = 0.39. Simos's simulations used measured C_T values anyway, so this matters only when we compare with his runs.
-   Recorded in `notes/open_issues.md`.
 3. **x_Tcr for 100 %:** eq. 3.37 gives 0.359; Leite's theory curve in Simos Fig. 3.21 seems to reach zero nearer
    0.38–0.39 (read by eye). The cause is unknown (perhaps slightly different hull data in Leite 1998, which we cannot
    read). To revisit in E03.

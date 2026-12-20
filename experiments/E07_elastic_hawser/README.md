@@ -1,6 +1,6 @@
 # E07 — What changes with a real, stretchy hawser that can go slack?
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E07_elastic_hawser.run` (about 3 minutes)
+**Run:** `python -m experiments.E07_elastic_hawser.run` (about 3 minutes)
 **Code:** `fishtail/model_elastic.py` (6 states: midship X, Y, heading ψ, and u, v, r relative to the water)
 **Checks:** `tests/test_elastic.py`
 **Output:** `figures/E07_elastic_hawser/fig01…fig06` (PNG), `data/E07_elastic_hawser/summary.json`
@@ -8,7 +8,7 @@
 ## Question
 A real nylon hawser stretches and cannot push. Does that change the stability boundary, the swing, and the rope loads?
 
-## The rope law (decision D25)
+## The rope law
 Fitted to the measured tension–elongation curve of a real SPM nylon hawser (Huang et al. 2026, R11, Fig. 3;
 70 m, 144 mm, breaking load 650 t, points read by eye):
 
@@ -42,7 +42,7 @@ The same strain law is used for our 160 m hawser (L_H/L = 0.5), single line, no 
 
 ## Things that look odd (flagged)
 1. **0.75 m/s does not follow the trend** (fig04a: γ ±37° between ±63° and ±44°). The swing there may settle on a
-   different snap pattern; there could be more than one stable cycle. Not investigated (open issue 22).
+   different snap pattern; there could be more than one stable cycle. Not investigated.
 2. **No damping in the rope.** Real nylon has hysteresis (energy lost every stretch cycle, see Michel & Davies 2023),
    which would lower the snatch peaks. Our peaks are therefore an upper-side estimate.
 3. Single line with a strain law taken from a hawser for a smaller (220 m) tanker. Real VLCC terminals may use different

@@ -1,13 +1,13 @@
-"""Step 3 derivation (sympy): the ship on a RIGID hawser -> 4 states (gamma, psi and their rates).
+"""Derivation (sympy): the ship on a RIGID hawser -> 4 states (gamma, psi and their rates).
 
 Run from the project root:
-    /home/aarav-patel/wec_rl/.venv/bin/python -m derivations.rigid_hawser
+    python -m derivations.rigid_hawser
 It prints each result and writes them all to derivations/rigid_hawser_results.md.
 
 What it does, in order:
   1. Geometry -> velocity of the hull relative to the water. Must give Simos (2001) eq. 5.2 (= B.2).
-  2. Direction of the hawser pull -> force and moment on the ship. Settles open issue 4 (eq. 5.3 vs eq. B.3).
-  3. Equations of motion (Simos eq. 5.1, Munk term left out because it is inside C6C, decision D4)
+  2. Direction of the hawser pull -> force and moment on the ship. Settles the sign: eq. B.3, not eq. 5.3.
+  3. Equations of motion (Simos eq. 5.1, Munk term left out because it is inside C6C)
      -> a 3x3 LINEAR system for the unknowns (gamma_ddot, psi_ddot, F_H).
      fishtail/model_rigid.py codes exactly this system; tests/test_rigid.py checks that the two agree.
   4. Linearisation about "trailing straight" (gamma = psi = 0) -> A q'' + B q' + C q = 0 with q = (gamma, psi),
@@ -83,7 +83,7 @@ def hawser_loads(e_x, e_y, A):
 def linear_system():
     """Equations (5.1) with the rigid-hawser kinematics, written as  Mat @ [gamma_ddot, psi_ddot, F_H] = rhs.
 
-    Left-hand sides of (5.1) (added-mass terms included, Munk term not added - it is inside C6C, decision D4):
+    Left-hand sides of (5.1) (added-mass terms included, Munk term not added - it is inside C6C):
         surge: (M + M11) du/dt - (M + M22) v r - m26 r^2
         sway : (M + M22) dv/dt + (M + M11) u r + m26 dr/dt
         yaw  : I66 dr/dt + m26 (dv/dt + u r)

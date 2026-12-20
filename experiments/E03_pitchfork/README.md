@@ -1,6 +1,6 @@
 # E03 — When does the ship stop trailing straight and sit at an angle? (pitchfork)
 
-**Run:** `/home/aarav-patel/wec_rl/.venv/bin/python -m experiments.E03_pitchfork.run` (about 1 minute)
+**Run:** `python -m experiments.E03_pitchfork.run` (about 1 minute)
 **Code:** `fishtail/continuation.py` (equilibria, eigenvalues), `fishtail/model_rigid.py`
 **Checks:** `tests/test_continuation.py` (equilibria, pitchfork position, linear growth, time-domain check)
 **Output:** `figures/E03_pitchfork/fig01…fig07` (PNG), `data/E03_pitchfork/summary.json`
